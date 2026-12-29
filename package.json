@@ -1,0 +1,19 @@
+{
+  "name": "verifica-tracciabilita",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Pagina pubblica di verifica della tracciabilità dei piatti (tesi). Sito statico separato dal gestionale.",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "vite build",
+    "preview": "vite preview --port 5174",
+    "verifica-prova": "node strumenti/verifica-prova.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.40.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.12"
+  }
+}

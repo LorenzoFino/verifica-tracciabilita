@@ -1,0 +1,112 @@
+/* Pagina di verifica: sito a parte, con uno stile suo, sobrio e leggibile sul
+   telefono. Nessun font o risorsa esterna. */
+/* Sempre in tema chiaro, anche se il telefono usa quello scuro. */
+:root {
+  color-scheme: only light;
+  --sfondo: #f4f4f5;
+  --superficie: #ffffff;
+  --bordo: #dedee2;
+  --testo: #27272a;
+  --testo2: #5f5f68;
+  --ok: #2f6b3a;
+  --ok-velo: #e6f0e6;
+  --ko: #a1352a;
+  --ko-velo: #f7e5e2;
+  --neutro-velo: #ebebed;
+  --raggio: 14px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--testo);
+  background: var(--sfondo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+
+.pagina {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.occhiello {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--testo2);
+}
+h1 { margin: 0.2rem 0 0; font-size: 1.6rem; line-height: 1.2; }
+.sottotitolo { margin: 0.25rem 0 0; color: var(--testo2); }
+h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+
+.esito {
+  padding: 1rem 1.1rem;
+  border-radius: var(--raggio);
+  background: var(--neutro-velo);
+}
+.esito p { margin: 0.35rem 0 0; }
+.esito-titolo { font-weight: 700; font-size: 1.1rem; margin: 0 !important; }
+.esito-ok { background: var(--ok-velo); }
+.esito-ok .esito-titolo { color: var(--ok); }
+.esito-ko { background: var(--ko-velo); }
+.esito-ko .esito-titolo { color: var(--ko); }
+
+.controlli, .problemi { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.35rem; }
+.esito-sottotitolo { font-weight: 700; margin-top: 1rem !important; }
+.azioni { margin: 0.35rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.25rem; }
+.controlli li { display: flex; gap: 0.5rem; align-items: baseline; }
+.segno { font-weight: 700; width: 1.1em; flex: none; }
+.controlli .ok .segno { color: var(--ok); }
+.controlli .ko .segno, .problemi li { color: var(--ko); }
+
+.lotti { display: grid; gap: 0.75rem; }
+.dichiarazione p { margin: 0; }
+.dichiarazione .controlli { margin-top: 0; }
+.lotto {
+  background: var(--superficie);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  padding: 0.9rem 1rem;
+}
+.lotto dl { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.9rem; margin: 0; }
+.lotto dt { color: var(--testo2); }
+.lotto dd { margin: 0; }
+.nota { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--testo2); }
+.nota-correzione { color: var(--testo); font-weight: 600; }
+.lotto-ko { border-color: var(--ko); }
+.lotto-ko dl, .lotto-ko h3 { opacity: 0.6; }
+.lotto-avviso { margin: 0 0 0.5rem; font-size: 0.85rem; font-weight: 600; color: var(--ko); }
+
+.avvertenza { margin: 0; font-size: 0.9rem; color: var(--testo2); }
+
+.tecnico {
+  border-top: 1px solid var(--bordo);
+  padding-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--testo2);
+  overflow-wrap: anywhere;
+}
+.tecnico summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--testo); }
+.tecnico summary::after { content: '+'; margin-left: 0.4rem; }
+.tecnico[open] summary::after { content: '−'; }
+.tecnico ul { padding-left: 1.1rem; }
+.tecnico .controlli, .tecnico .problemi { padding-left: 0; }
+.tecnico a { color: inherit; }
+
+.bottone {
+  min-height: 44px;
+  padding: 0 1.2rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--testo);
+  color: var(--sfondo);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
